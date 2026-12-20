@@ -3,6 +3,6 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="../../Payments/Payments.UseCases/Payments.UseCases.csproj" />
+    <ProjectReference Include="../../Payments/Payments.Infrastructure/Payments.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

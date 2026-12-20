@@ -11,7 +11,9 @@ var connection = builder.Configuration.GetConnectionString("Database")
 builder.Services.AddDbContext<OrdersDbContext>(options => options.UseNpgsql(connection));
 builder.Services.AddScoped<OutboxDbContext>(sp => sp.GetRequiredService<OrdersDbContext>());
 builder.Services.AddScoped<CreateOrder>();
-builder.Services.AddScoped<IEventProcessor, ApplyPaymentResult>();
+builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddScoped<ApplyPaymentResult>();
+builder.Services.AddScoped<IEventProcessor, PaymentResultConsumer>();
 builder.Services.AddSingleton(new Topics("payment-completed", "payment-requested", "orders"));
 builder.Services.AddHostedService<OutboxPublisher>();
 builder.Services.AddHostedService<EventConsumer>();

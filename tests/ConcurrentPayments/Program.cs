@@ -1,9 +1,14 @@
-using System.Text.Json;
+using Contracts;
 using Microsoft.EntityFrameworkCore;
-using Messaging;
 using Payments.Entities;
 using Payments.Infrastructure;
 using Payments.UseCases;
+
+if (args.Contains("poison"))
+{
+    await PoisonMessages.Run();
+    return;
+}
 
 var options = new DbContextOptionsBuilder<PaymentsDbContext>()
     .UseNpgsql("Host=payments-db;Database=payments;Username=payments;Password=local-dev;Application Name=concurrent-test;GSS Encryption Mode=Disable")
@@ -20,8 +25,8 @@ var ids = new[] { Guid.NewGuid(), Guid.NewGuid() };
 var tasks = ids.Select(async id =>
 {
     await using var db = new PaymentsDbContext(options);
-    var body = JsonSerializer.Serialize(new PaymentRequested(id, user, 70));
-    await new ProcessPayment(db).Apply(Guid.NewGuid(), body, token);
+    var request = new PaymentRequested(id, user, 70);
+    await new ProcessPayment(new PaymentRepository(db)).Execute(Guid.NewGuid(), request, token);
 }).ToArray();
 
 await using var observer = new PaymentsDbContext(options);
@@ -38,4 +43,3 @@ var balance = await observer.Accounts.Where(a => a.UserId == user).Select(a => a
 var paid = await observer.PaymentResults.Where(p => ids.Contains(p.OrderId)).Select(p => p.Paid).ToListAsync();
 if (balance != 30 || paid.Count != 2 || paid.Count(value => value) != 1) throw new Exception("Invalid result");
 Console.WriteLine("Two overlapping UPDATEs observed; one paid, one declined; final balance 30.");
-

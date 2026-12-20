@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <ProjectReference Include="../Orders.Entities/Orders.Entities.csproj" />
+    <ProjectReference Include="../Orders.UseCases/Orders.UseCases.csproj" />
     <ProjectReference Include="../../Messaging/Messaging.csproj" />
   </ItemGroup>
 </Project>

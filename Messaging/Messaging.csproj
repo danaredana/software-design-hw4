@@ -1,4 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk"><ItemGroup>
+  <ProjectReference Include="../Contracts/Contracts.csproj" />
   <FrameworkReference Include="Microsoft.AspNetCore.App" />
   <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
   <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.11" />

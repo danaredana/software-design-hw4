@@ -1,6 +1,7 @@
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY Directory.Build.props .
+COPY Contracts/ Contracts/
 COPY Messaging/ Messaging/
 COPY Orders/ Orders/
 RUN dotnet publish Orders/Orders.Host -c Release -o /app

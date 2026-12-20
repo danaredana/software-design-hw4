@@ -96,10 +96,17 @@ def main():
         wait_for("gateway ready", api_ready)
         run("run", "--rm", "--build", "concurrent-test", timeout=1200)
         check_recovery()
+        run("run", "--rm", "concurrent-test", "poison", timeout=150)
+        user = str(uuid.uuid4())
+        smoke.api("/api/accounts", user=user, method="POST", expected=201)
+        smoke.api("/api/accounts/top-up", {"amount": 100}, user=user, method="POST")
+        following = smoke.order(30, user)
+        assert smoke.final_status(following, user) == "FINISHED"
+        assert smoke.api("/api/accounts", user=user)["balance"] == 70
+        print("PASS progress: a valid order following invalid messages is paid, balance 70.")
     finally:
         run("--profile", "checks", "down", "--volumes", "--remove-orphans", "--rmi", "local")
 
 
 if __name__ == "__main__":
     main()
-

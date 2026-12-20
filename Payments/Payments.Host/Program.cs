@@ -10,7 +10,10 @@ var connection = builder.Configuration.GetConnectionString("Database")
     ?? throw new InvalidOperationException("Set ConnectionStrings__Database");
 builder.Services.AddDbContext<PaymentsDbContext>(options => options.UseNpgsql(connection));
 builder.Services.AddScoped<OutboxDbContext>(sp => sp.GetRequiredService<PaymentsDbContext>());
-builder.Services.AddScoped<IEventProcessor, ProcessPayment>();
+builder.Services.AddScoped<IAccountRepository, AccountRepository>();
+builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
+builder.Services.AddScoped<ProcessPayment>();
+builder.Services.AddScoped<IEventProcessor, PaymentRequestConsumer>();
 builder.Services.AddSingleton(new Topics("payment-requested", "payment-completed", "payments"));
 builder.Services.AddHostedService<OutboxPublisher>();
 builder.Services.AddHostedService<EventConsumer>();

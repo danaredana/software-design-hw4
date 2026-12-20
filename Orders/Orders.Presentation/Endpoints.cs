@@ -1,5 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Orders.Infrastructure;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -23,12 +21,11 @@ public static class Endpoints
             return Results.Accepted($"/api/orders/{order.Id}", order);
         }).Produces<Orders.Entities.Order>(202).Produces(400);
 
-        group.MapGet("/", ([FromHeader(Name = "X-User-Id")] Guid user, OrdersDbContext db, CancellationToken token) =>
-            db.Orders.AsNoTracking().Where(o => o.UserId == user)
-                .OrderByDescending(o => EF.Property<DateTime>(o, "CreatedAt")).ThenBy(o => o.Id).ToListAsync(token));
+        group.MapGet("/", ([FromHeader(Name = "X-User-Id")] Guid user, IOrderRepository orders, CancellationToken token) =>
+            orders.List(user, token));
 
-        group.MapGet("/{id:guid}", async ([FromHeader(Name = "X-User-Id")] Guid user, Guid id, OrdersDbContext db, CancellationToken token) =>
-            await db.Orders.AsNoTracking().SingleOrDefaultAsync(o => o.UserId == user && o.Id == id, token) is { } order ? Results.Ok(order) : Results.NotFound())
+        group.MapGet("/{id:guid}", async ([FromHeader(Name = "X-User-Id")] Guid user, Guid id, IOrderRepository orders, CancellationToken token) =>
+            await orders.Get(user, id, token) is { } order ? Results.Ok(order) : Results.NotFound())
             .Produces<Orders.Entities.Order>().Produces(404);
     }
 
