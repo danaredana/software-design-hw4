@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../Orders.Infrastructure/Orders.Infrastructure.csproj" />
+    <ProjectReference Include="../Orders.Presentation/Orders.Presentation.csproj" />
+    <ProjectReference Include="../../Messaging/Messaging.csproj" />
+  <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
+  <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.11" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

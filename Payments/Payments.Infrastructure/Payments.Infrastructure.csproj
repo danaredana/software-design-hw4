@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../Payments.Entities/Payments.Entities.csproj" />
+    <ProjectReference Include="../../Messaging/Messaging.csproj" />
+  </ItemGroup>
+</Project>

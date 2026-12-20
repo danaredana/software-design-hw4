@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.idea/
+.vs/
+.idea/
+*.user
+*.suo
+.DS_Store
+tests/__pycache__/
+*.pyc
+.env
